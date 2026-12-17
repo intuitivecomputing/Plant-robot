@@ -182,9 +182,12 @@ const LazyPage = forwardRef<HTMLDivElement, { pageNum: number }>(function LazyPa
             className="relative bg-sheet"
         >
             {loaded ? (
+                // Pages are 16:9 slides; the size holds their height while they load, so deep links land right.
                 <img
                     src={buildGuidePageImage(pageNum)}
                     alt={`Build guide page ${pageNum}`}
+                    width={1600}
+                    height={900}
                     className="block h-auto w-full"
                     decoding="async"
                 />
