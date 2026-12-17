@@ -5,7 +5,7 @@ for Ambient HRI* (HRI '26). It shares its design with the [M](https://intuitivec
 and [Lantern](https://intuitivecomputing.github.io/Lantern-robot/) sites as the third volume of the
 [open robot collective](https://openrobotcollective.com/).
 
-Live at https://intuitivecomputing.github.io/Plant-robot/. The code and bill of materials are coming soon.
+Live at https://intuitivecomputing.github.io/Plant-robot/. The code is coming soon.
 
 ```bash
 npm install
@@ -31,5 +31,15 @@ publishes `dist/` to GitHub Pages. GitHub Pages has no rewrites, so the script c
   File names are kept as the guide cites them. Update the sizes in `project.ts` when they change.
 - `public/images/build-guide/` is the build guide PDF, one WebP per page. The robot images are cut from the
   guide's renders; the storyboard is the paper's Fig. 4.
+
+## Bill of materials
+
+`scripts/bom.py` holds the parts list. It writes both the spreadsheet (`public/downloads/snake-plant-bom.xlsx`) and
+the `/bill-of-materials` page's data (`src/app/data/billOfMaterials.ts`), so edit the script, not those files:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install openpyxl   # once
+.venv/bin/python scripts/bom.py
+```
 
 Values still to confirm are marked `TODO(release)` in the source.

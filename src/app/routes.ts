@@ -1,5 +1,4 @@
-// TODO(release): add a "bom" page, as on the Lantern site, once the bill of materials is out.
-export type Page = "home" | "build-guide";
+export type Page = "home" | "build-guide" | "bom";
 
 /**
  * The path the site is served under: "/" in dev and at a domain root, or a
@@ -14,14 +13,18 @@ export const withBase = (path: string): string => `${BASE}${path.replace(/^\/+/,
 const PATH_BY_PAGE: Record<Page, string> = {
     home: "/",
     "build-guide": "/build-guide",
+    bom: "/bill-of-materials",
 };
 
 const PAGE_BY_PATH: Record<string, Page> = {
     "": "home",
     "/": "home",
     "/build-guide": "build-guide",
-    // Alternate spelling people may have been sent.
+    "/bill-of-materials": "bom",
+    // Alternate spellings people may have bookmarked or been sent.
     "/buildguide": "build-guide",
+    "/bom": "bom",
+    "/bill-of-material": "bom",
 };
 
 export const pathForPage = (page: Page): string => withBase(PATH_BY_PAGE[page]);

@@ -26,9 +26,6 @@ export const BUILD_GUIDE_STEPS = 24;
 
 export const BUILD_GUIDE_PDF_SIZE = "13.5 mb";
 
-/** The guide's checklist of every part, until the bill of materials is out. */
-export const PARTS_CHECKLIST_PAGE = 2;
-
 export const buildGuidePageImage = (pageNum: number) => withBase(`/images/build-guide/page-${pageNum}.webp`);
 
 /** Anchor for one page of the guide, e.g. /build-guide#page-10. */

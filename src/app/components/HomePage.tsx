@@ -3,7 +3,7 @@ import {
     AFFILIATIONS,
     AUTHORS,
     BIBTEX,
-    BOM_URL,
+    BOM_SHEET_URL,
     BUILD_GUIDE_CREDIT,
     BUILD_GUIDE_PDF_URL,
     CAD_SIZE,
@@ -25,7 +25,6 @@ import {
     BUILD_GUIDE_PAGES,
     BUILD_GUIDE_PDF_SIZE,
     BUILD_GUIDE_STEPS,
-    PARTS_CHECKLIST_PAGE,
     buildGuidePageAnchor,
 } from "../data/buildGuide";
 import { pathForPage, withBase, type Page } from "../routes";
@@ -56,8 +55,6 @@ export function HomePage({ onPageChange }: HomePageProps) {
         e.preventDefault();
         onPageChange(page, anchor);
     };
-
-    const partsAnchor = buildGuidePageAnchor(PARTS_CHECKLIST_PAGE);
 
     return (
         <main>
@@ -134,7 +131,9 @@ export function HomePage({ onPageChange }: HomePageProps) {
                             <a href={pathForPage("build-guide")} onClick={go("build-guide")} className="text-on-dark hover:text-on-dark">
                                 build guide →
                             </a>
-                            <span>bill of materials · coming soon</span>
+                            <a href={pathForPage("bom")} onClick={go("bom")} className="text-on-dark hover:text-on-dark">
+                                bill of materials →
+                            </a>
                         </p>
                     </div>
                 </Container>
@@ -165,7 +164,7 @@ export function HomePage({ onPageChange }: HomePageProps) {
                         </p>
                         <p className="mt-5 max-w-[700px]">
                             It began as one of four prototypes in our study of plants as metaphors for human–robot
-                            interaction. It is open source: the build guide is here, and the code and bill of materials are
+                            interaction. It is open source: the build guide and bill of materials are here, and the code is
                             coming soon.
                         </p>
                     </ChapterRow>
@@ -299,16 +298,7 @@ export function HomePage({ onPageChange }: HomePageProps) {
                         </div>
                         <div className="flex min-w-0 grow-[999] basis-[600px] flex-wrap gap-px">
                             <FileCell href={BUILD_GUIDE_PDF_URL} title="Build guide" meta={`pdf · ${BUILD_GUIDE_PAGES} pages · ${BUILD_GUIDE_PDF_SIZE}`} download />
-                            {BOM_URL ? (
-                                <FileCell href={BOM_URL} title="Bill of materials" meta="with vendor links" />
-                            ) : (
-                                <FileCell
-                                    href={`${pathForPage("build-guide")}#${partsAnchor}`}
-                                    onClick={go("build-guide", partsAnchor)}
-                                    title="Bill of materials"
-                                    meta={`coming soon · parts checklist, p. ${PARTS_CHECKLIST_PAGE}`}
-                                />
-                            )}
+                            <FileCell href={BOM_SHEET_URL} title="Bill of materials" meta="xlsx · with vendor links" download />
                             <FileCell
                                 href={PRINT_FILES_URL}
                                 title="3D print files"

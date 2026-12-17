@@ -8,7 +8,10 @@ interface SiteHeaderProps {
     onPageChange: (page: Page) => void;
 }
 
-const pageLinks: { page: Page; label: string }[] = [{ page: "build-guide", label: "build guide" }];
+const pageLinks: { page: Page; label: string }[] = [
+    { page: "build-guide", label: "build guide" },
+    { page: "bom", label: "bill of materials" },
+];
 
 const downloads = [
     { href: PRINT_FILES_URL, label: "stl" },

@@ -15,6 +15,7 @@ npm run build -- --base="$BASE"
 # route gets its own copy of the page. 404.html catches everything else;
 # the app reads the URL, so aliases such as /buildguide still land on the page.
 cp "$OUT/index.html" "$OUT/build-guide.html"
+cp "$OUT/index.html" "$OUT/bill-of-materials.html"
 cp "$OUT/index.html" "$OUT/404.html"
 
 echo "GitHub Pages site written to $OUT/"

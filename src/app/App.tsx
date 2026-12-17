@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { BillOfMaterialPage } from "./components/BillOfMaterialPage";
 import { BuildGuidePage } from "./components/BuildGuidePage";
 import { CollectiveBar } from "./components/CollectiveBar";
 import { HomePage } from "./components/HomePage";
@@ -10,6 +11,7 @@ import { pageForPath, pathForPage, type Page } from "./routes";
 const PAGE_TITLES: Record<Page, string> = {
   home: `${ROBOT_NAME}: a plant-inspired robot`,
   "build-guide": `Build guide — ${ROBOT_NAME}`,
+  bom: `Bill of materials — ${ROBOT_NAME}`,
 };
 
 export default function App() {
@@ -51,7 +53,13 @@ export default function App() {
     <div className="min-h-screen bg-chrome font-serif text-ink">
       <CollectiveBar />
       <SiteHeader activePage={activePage} onPageChange={handlePageChange} />
-      {activePage === "home" ? <HomePage onPageChange={handlePageChange} /> : <BuildGuidePage />}
+      {activePage === "home" ? (
+        <HomePage onPageChange={handlePageChange} />
+      ) : activePage === "build-guide" ? (
+        <BuildGuidePage />
+      ) : (
+        <BillOfMaterialPage />
+      )}
       <SiteFooter />
     </div>
   );

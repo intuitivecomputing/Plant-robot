@@ -55,9 +55,11 @@ export const BUILD_GUIDE_PDF_URL = withBase("/downloads/snake-plant-build-guide.
 /** The build guide is adapted from his original; its every page credits him. */
 export const BUILD_GUIDE_CREDIT = "Brendan Glennon";
 
-// TODO(release): code and the bill of materials are coming soon. Set each here to show it.
+// TODO(release): the code is coming soon. Set it here to show it.
 export const CODE_URL: string | null = null;
-export const BOM_URL: string | null = null;
+
+/** The bill of materials as a spreadsheet. scripts/bom.py writes it and the /bill-of-materials page's data. */
+export const BOM_SHEET_URL = withBase("/downloads/snake-plant-bom.xlsx");
 
 /**
  * The parts the build guide prints, and their SolidWorks sources, repackaged
